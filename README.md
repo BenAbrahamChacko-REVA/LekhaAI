@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lekha AI — Multilingual Bookkeeping for Indian Micro-Businesses
 
-## Getting Started
+A clean, laptop-first Indian fintech bookkeeping application built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, **Supabase (PostgreSQL + Auth + RLS)**, **Sarvam AI Saaras v4**, and **Recharts**.
 
-First, run the development server:
+## Supported Languages
+- **UI Dictionaries (Local, Deterministic):** English (`en`), Kannada (`kn`), Malayalam (`ml`), Tamil (`ta`), Telugu (`te`), Hindi (`hi`), Marathi (`mr`).
+- **Voice Recognition (Sarvam Saaras v4):** `kn-IN`, `en-IN`, `ml-IN`, `ta-IN`, `te-IN`, `hi-IN`, `mr-IN`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Accounting Principles
+- **Separated Entry Types:** `sale` (revenue), `expense` (operating costs), and `inventory_purchase` (stock acquisition) are strictly separated in both schema and reports.
+- **Inventory ≠ COGS:** Inventory purchases are tracked separately as stock cash outflow and are **never** automatically deducted as Cost of Goods Sold (COGS).
+- **Gross vs Net Profit Estimates:** Deterministically calculated in integer paise (`src/lib/accounting.ts`), clearly labeled as *Simplified Estimates*.
+- **Configurable GST:** GST is off by default and never assumed; GST summaries explicitly disclaim tax-filing compliance.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup Instructions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env.local` and fill in your credentials:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SARVAM_API_KEY` (server-side only; never exposed to the browser)
 
-## Learn More
+3. **Apply Supabase Schema & RLS:**
+   Run `supabase/migrations/001_init.sql` in your Supabase project's SQL Editor.
 
-To learn more about Next.js, take a look at the following resources:
+4. **Run locally:**
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. **Build for Vercel:**
+   ```bash
+   npm run build
+   ```
